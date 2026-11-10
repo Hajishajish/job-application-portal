@@ -1,0 +1,373 @@
+
+* {
+  
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+body{
+  font-family: Arial,sans-serif;
+  background: #f5f7fb;
+
+ }
+ .navbar a{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: #172554;
+  color: white;
+ }
+ .navbar a{
+  color: white;
+  text-decoration: none;
+  margin: 15px;
+
+ }
+ button {
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px;
+ }
+ .hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: #dbeafe;
+ }
+ .hero h1{
+  font-size: 40px;
+  margin-bottom: 20px;
+
+ }
+
+ .hero p{
+  margin-bottom: 25px;
+ }
+ input{ 
+  padding: 14px;
+  margin: 5px;
+  width: 220px;
+ }
+ .jobs{
+  padding: 40px;
+
+ }
+ .job h2{
+  margin-bottom: 25px;
+ }
+.job-card {
+  background-color: white;
+  padding: 25px;
+  margin-bottom:20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+.auth-container {
+  width: 400px;
+  margin: 70px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #ccc;
+  text-align: center;
+}
+.auth-container h2 {
+  margin-bottom: 25px;
+  color: #172554;
+}
+.auth-container input,
+.auth-container select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.auth-container button {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.apply-page {
+  min-height: 85vh;
+  background: #f1f5ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.apply-card {
+  width: 100%;
+  max-width: 550px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.apply-card h1 {
+  color: #123b85;
+  text-align: center;
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.apply-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #172554;
+  font-size: 15px;
+}
+
+.apply-card input::placeholder {
+  color: #64748b;
+}
+
+.apply-card input:focus {
+  outline: 2px solid #2563eb;
+}
+
+.apply-card button {
+  padding: 13px;
+  background: #1556c0;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.apply-card button:hover {
+  background: #0b3d91;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #123b85;
+  color: white;
+  padding: 15px 30px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  background: transparent;
+  width: auto;
+}
+/* Admin Dashboard */
+
+.admin-layout {
+  display: flex;
+  min-height: 85vh;
+  background: #f1f5ff;
+}
+
+.admin-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: #102e63;
+  color: white;
+  padding: 20px 12px;
+  box-sizing: border-box;
+}
+
+.admin-sidebar h2 {
+  font-size: 20px;
+  margin-bottom: 35px;
+}
+
+.admin-sidebar button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.admin-sidebar button:hover,
+.admin-sidebar .sidebar-active {
+  background: #1873df;
+}
+
+.admin-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  color: #102e63;
+}
+
+.admin-content h1 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.admin-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 25px;
+  background: white;
+  border: 1px solid #d8e1f0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.admin-icon {
+  font-size: 38px;
+  background: #edf4ff;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.admin-summary h3 {
+  margin: 0;
+  color: #172554;
+}
+
+.admin-summary h2 {
+  margin: 5px 0 0;
+  color: #1556c0;
+  font-size: 30px;
+}
+
+.admin-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.admin-table th {
+  background: #1556c0;
+  color: white;
+  padding: 13px;
+  text-align: left;
+}
+
+.admin-table td {
+  padding: 12px;
+  border: 1px solid #d8e1f0;
+  color: #172554;
+}
+
+.admin-table tbody tr:nth-child(even) {
+  background: #f3f6fc;
+}
+
+.admin-error {
+  color: #c62828;
+}
+
+@media (max-width: 700px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+  }
+
+  .admin-content {
+    padding: 15px;
+  }
+
+  .admin-content h1 {
+    font-size: 23px;
+  }
+}
+.search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #2563eb;
+}
+.delete-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #991b1b;
+}
+.admin-content h1 {
+  color: #123b85;
+  font-weight: 700;
+}
+
+.admin-summary h3 {
+  color: #222;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.admin-summary h1 {
+  color: #123b85;
+  font-size: 36px;
+  font-weight: 700;
+}
+.admin-table-container h2 {
+  color: #123b85;
+  font-size: 24px;
+  font-weight: 700;
+}
+.hero h1 {
+  color: #111827;
+  font-weight: 700;
+  opacity: 1;
+}
+.hero h1 {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 42px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
