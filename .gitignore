@@ -4,3 +4,4 @@ backend/.env
 frontend/.env
 dist/
 build/
+backend/uploads/

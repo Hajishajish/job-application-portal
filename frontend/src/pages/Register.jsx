@@ -1,99 +1,96 @@
-
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { BriefcaseBusiness } from "lucide-react";
+import { apiRequest } from "../lib/api";
 
 function Register() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [formData, setFormData] = useState({ name: "", email: "", password: "" });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: ""
-  });
+  function handleChange(event) {
+    setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
+  }
 
-  const [message, setMessage] = useState("");
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setMessage("Registering...");
-
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/auth/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(formData)
+      await apiRequest("/auth/register", {
+        method: "POST",
+        body: JSON.stringify(formData)
+      });
+      navigate("/login", {
+        replace: true,
+        state: {
+          from: location.state?.from,
+          message: "Your account is ready. Sign in to continue."
         }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Registration failed");
-      }
-
-      setMessage("Registration successful!");
-
-      setTimeout(() => {
-        navigate("/login");
-      }, 1500);
-
-    } catch (error) {
-      setMessage(error.message);
+      });
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLoading(false);
     }
-  };
+  }
 
   return (
-    <div className="auth-container">
-      <h2>Create Your Account</h2>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Full Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
-
-        <input
-          type="email"
-          name="email"
-          placeholder="Email Address"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-
-        <input
-          type="password"
-          name="password"
-          placeholder="Create Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
-
-        <button type="submit">Register</button>
-      </form>
-
-      <p>{message}</p>
-
-      <p>
-        Already have an account? <Link to="/login">Login</Link>
-      </p>
-    </div>
+    <main className="auth-page">
+      <section className="auth-card">
+        <div className="auth-brand"><BriefcaseBusiness size={26} /> JobFinder</div>
+        <span className="eyebrow">START YOUR NEXT CHAPTER</span>
+        <h1>Create your account</h1>
+        <p className="auth-description">Build your profile and keep your applications in one place.</p>
+        {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <label>
+            Full name
+            <input
+              name="name"
+              autoComplete="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Your full name"
+              required
+            />
+          </label>
+          <label>
+            Email address
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+          <label>
+            Password
+            <input
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              minLength="8"
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="At least 8 characters"
+              required
+            />
+          </label>
+          <button className="primary-button auth-submit" type="submit" disabled={loading}>
+            {loading ? "Creating account..." : "Create account"}
+          </button>
+        </form>
+        <p className="auth-footer">
+          Already have an account? <Link to="/login" state={location.state}>Sign in</Link>
+        </p>
+      </section>
+    </main>
   );
 }
 

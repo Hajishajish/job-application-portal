@@ -1,173 +1,94 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import {
-  UserRound,
-  Mail,
-  Lock,
-  Eye,
-  EyeOff,
-  LogIn
-} from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { BriefcaseBusiness, Eye, EyeOff } from "lucide-react";
+import { useAuth } from "../context/useAuth";
+import { apiRequest } from "../lib/api";
 
 function Login() {
   const navigate = useNavigate();
-
+  const location = useLocation();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-
+  async function handleLogin(event) {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ email, password })
-        }
+      const result = await apiRequest("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password })
+      });
+      login(result.token, result.user);
+      navigate(
+        location.state?.from || (result.user.role === "admin" ? "/admin" : "/"),
+        { replace: true }
       );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Login failed");
-      }
-
-      setMessage(data.message || "Login successful!");
-
-      setTimeout(() => {
-        navigate("/");
-      }, 1000);
-
-    } catch (error) {
-      setMessage(error.message);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLoading(false);
     }
-  };
+  }
 
   return (
-    <div style={styles.page}>
-      <div style={styles.card}>
-        <h2 style={styles.heading}>
-          <UserRound size={36} color="#0756c9" />
-          Login
-        </h2>
-
-        <form onSubmit={handleLogin}>
-          <div style={styles.inputBox}>
-            <Mail size={20} color="#344767" />
+    <main className="auth-page">
+      <section className="auth-card">
+        <div className="auth-brand"><BriefcaseBusiness size={26} /> JobFinder</div>
+        <span className="eyebrow">WELCOME BACK</span>
+        <h1>Sign in to your account</h1>
+        <p className="auth-description">Continue your search and keep your applications moving.</p>
+        {location.state?.message && (
+          <p className="feedback feedback-success" role="status">{location.state.message}</p>
+        )}
+        {error && <p className="feedback feedback-error" role="alert">{error}</p>}
+        <form className="auth-form" onSubmit={handleLogin}>
+          <label>
+            Email address
             <input
               type="email"
-              placeholder="Email Address"
+              autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
               required
-              style={styles.input}
             />
-          </div>
-
-          <div style={styles.inputBox}>
-            <Lock size={20} color="#344767" />
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              style={styles.input}
-            />
-
-            <span
-              onClick={() => setShowPassword(!showPassword)}
-              style={styles.eye}
-            >
-              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+          </label>
+          <label>
+            Password
+            <span className="password-field">
+              <input
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                className="password-toggle"
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword((visible) => !visible)}
+              >
+                {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+              </button>
             </span>
-          </div>
-
-          <button type="submit" style={styles.button}>
-            <LogIn size={19} /> Login
+          </label>
+          <button className="primary-button auth-submit" type="submit" disabled={loading}>
+            {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
-
-        {message && <p>{message}</p>}
-
-        <p style={styles.linkText}>
-          Don't have an account?{" "}
-          <Link to="/register">Register here</Link>
+        <p className="auth-footer">
+          New to JobFinder? <Link to="/register">Create an account</Link>
         </p>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
-
-const styles = {
-  page: {
-    minHeight: "70vh",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    background: "#f0f4ff",
-    padding: "30px"
-  },
-  card: {
-    width: "100%",
-    maxWidth: "420px",
-    padding: "25px",
-    background: "white",
-    borderRadius: "12px",
-    boxShadow: "0 4px 15px rgba(0,0,0,0.12)"
-  },
-  heading: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "12px",
-    color: "#123d83",
-    marginBottom: "25px"
-  },
-  inputBox: {
-    display: "flex",
-    alignItems: "center",
-    gap: "10px",
-    border: "1px solid #d5dbea",
-    borderRadius: "7px",
-    padding: "12px",
-    marginBottom: "15px"
-  },
-  input: {
-    flex: 1,
-    minWidth: 0,
-    border: "none",
-    outline: "none",
-    fontSize: "15px"
-  },
-  eye: {
-    cursor: "pointer",
-    color: "#344767"
-  },
-  button: {
-    width: "100%",
-    padding: "13px",
-    background: "#0756c9",
-    color: "white",
-    border: "none",
-    borderRadius: "7px",
-    fontSize: "16px",
-    cursor: "pointer",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: "8px"
-  },
-  linkText: {
-    textAlign: "center",
-    marginTop: "18px"
-  }
-};
 
 export default Login;
